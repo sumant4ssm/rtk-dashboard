@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RTK Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local RTK analytics</p>
+          <h1>RTK Dashboard</h1>
+        </div>
+        <div class="toolbar">
+          <label class="control">
+            <span>Cost model</span>
+            <select id="modelSelect">
+              <option value="0.25">Low-cost model</option>
+              <option value="3" selected>Balanced model</option>
+              <option value="15">Premium model</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label class="control compact">
+            <span>$/1M tokens</span>
+            <input id="rateInput" min="0" step="0.01" type="number" value="3">
+          </label>
+          <label class="control compact">
+            <span>Auto refresh (s)</span>
+            <input id="refreshInterval" min="0" placeholder="Off" step="1" type="number" value="30">
+          </label>
+          <button id="refreshButton" type="button">Refresh</button>
+        </div>
+      </header>
+
+      <section class="statusLine">
+        <span id="modeBadge" class="badge unknown">Checking</span>
+        <span id="dbPath" class="pathText"></span>
+      </section>
+
+      <section id="emptyState" class="notice hidden">
+        <strong>No tracking data yet.</strong>
+        <span>Run a few commands through RTK, then refresh this page.</span>
+        <code>rtk ls -la</code>
+      </section>
+
+      <nav class="tabs" aria-label="Dashboard sections">
+        <button class="tab active" data-tab="overview" type="button">Overview</button>
+        <button class="tab" data-tab="commands" type="button">Commands</button>
+        <button class="tab" data-tab="preview" type="button">Preview</button>
+        <button class="tab" data-tab="discover" type="button">Discover</button>
+        <button class="tab" data-tab="recent" type="button">Recent</button>
+      </nav>
+
+      <section class="tabPanel active" data-panel="overview">
+        <section class="metrics" id="metrics"></section>
+
+        <section class="grid">
+          <article class="panel wide">
+            <div class="panelHeader">
+              <div>
+                <p class="eyebrow">Savings trend</p>
+                <h2>Daily Saved Tokens</h2>
+              </div>
+              <span id="chartMeta" class="meta"></span>
+            </div>
+            <div id="dailyChart" class="chart"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panelHeader">
+              <div>
+                <p class="eyebrow">Strategies</p>
+                <h2>Savings by RTK Strategy</h2>
+              </div>
+            </div>
+            <div id="strategyBars" class="bars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panelHeader">
+              <div>
+                <p class="eyebrow">Categories</p>
+                <h2>Savings by Command Type</h2>
+              </div>
+            </div>
+            <div id="categoryBars" class="bars"></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="tabPanel" data-panel="commands">
+        <article class="panel">
+          <div class="panelHeader">
+            <div>
+              <p class="eyebrow">Command groups</p>
+              <h2>Per-command Savings</h2>
+            </div>
+          </div>
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Calls</th>
+                  <th>Saved</th>
+                  <th>Save %</th>
+                  <th>Strategy</th>
+                  <th>Avg ms</th>
+                </tr>
+              </thead>
+              <tbody id="commandRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="tabPanel" data-panel="preview">
+        <article class="panel">
+          <div class="panelHeader">
+            <div>
+              <p class="eyebrow">Compression preview</p>
+              <h2>What RTK Likely Stripped</h2>
+            </div>
+          </div>
+          <div id="previewList" class="previewList"></div>
+        </article>
+      </section>
+
+      <section class="tabPanel" data-panel="discover">
+        <article class="panel">
+          <div class="panelHeader">
+            <div>
+              <p class="eyebrow">Optimization</p>
+              <h2>Discover Opportunities</h2>
+            </div>
+          </div>
+          <div id="recommendations" class="recommendations"></div>
+        </article>
+      </section>
+
+      <section class="tabPanel" data-panel="recent">
+        <section class="grid">
+          <article class="panel wide">
+            <div class="panelHeader">
+              <div>
+                <p class="eyebrow">RTK history.db</p>
+                <h2>Recent Intercepted Commands</h2>
+              </div>
+            </div>
+            <div id="recentList" class="recentList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panelHeader">
+              <div>
+                <p class="eyebrow">RTK CLI</p>
+                <h2>gain --history</h2>
+              </div>
+            </div>
+            <pre id="historyOutput" class="terminal">Loading...</pre>
+          </article>
+        </section>
+      </section>
+
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
